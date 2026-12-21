@@ -23,9 +23,9 @@ h1{font-size:24px;margin:6px 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-siz
 .monthbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.monthbar strong{font-size:17px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dow{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}.day{min-height:58px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 3px;text-align:center;color:var(--text);font-size:13px}.day.blank{visibility:hidden}.day.selected{outline:2px solid var(--lime)}.day .mark{display:block;font-size:9px;line-height:1.2;margin-top:5px;color:var(--muted);overflow-wrap:anywhere}.day.strength{background:#e60012}.day.support{background:#f4f1eb}.day.shift{background:#555555}.day.rest{background:#111111}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 9px;font-size:11px;background:var(--panel2);color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%}.strength .dot{background:var(--blue)}.support .dot{background:var(--lime)}.shift .dot{background:var(--orange)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#080808;color:var(--text);padding:12px;border-radius:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #e60012}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#171717}.setrow{display:grid;grid-template-columns:1fr 1fr 34px;gap:7px;margin:7px 0}.setrow input{padding:9px}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px}.progressbar{height:8px;background:#383838;border-radius:99px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#080808;color:var(--text);padding:12px;border-radius:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #e60012}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#171717}.setrow{display:grid;grid-template-columns:1fr 1fr 34px;gap:7px;margin:7px 0}.setrow input{padding:9px}.btn.danger{border-color:#e60012;color:#ff5965;background:#21090b}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px}.progressbar{height:8px;background:#383838;border-radius:99px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .log{padding:11px 0;border-bottom:1px solid var(--line)}.log:last-child{border:0}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#080808ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px}nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}nav button strong{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--lime)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#080808ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);gap:3px}nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}nav button strong{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--lime)}
 .notice{background:#171717;border:1px solid #555555;color:#ffffff;padding:12px;border-radius:12px;font-size:12px;line-height:1.45}
 .chart{width:100%;height:180px;background:#111111;border-radius:12px}.chart text{fill:#bdbdbd;font-size:10px}
 @media(min-width:650px){main{padding:22px}.day{min-height:76px}.tabs{max-width:520px}}
@@ -121,7 +121,7 @@ nav button{color:#aaa}nav button.active{color:#e60012}
 .break-card{text-align:center}
 .break-clock{font-size:58px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:12px 0;color:#fff}
 .break-total{font-size:38px;font-weight:800;letter-spacing:1px;color:#e60012;font-variant-numeric:tabular-nums;margin:8px 0}
-.break-history{margin-top:12px}
+.break-history{margin-top:12px}.history-card{padding:14px}.history-card summary{cursor:pointer;list-style:none}.history-card summary::-webkit-details-marker{display:none}.history-content{padding-top:12px}.history-content .log{padding:9px 0;border-top:1px solid var(--line)}.danger{border-color:#e60012;color:#ff5965}
 .break-entry{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #333;gap:12px}
 .break-entry:last-child{border-bottom:0}
 .break-entry strong{font-variant-numeric:tabular-nums}
@@ -158,6 +158,7 @@ details summary::-webkit-details-marker{display:none}
    <button class="btn primary" id="startWorkoutBtn" onclick="startWorkoutSession()">Начать тренировку</button>
    <button class="btn" id="finishWorkoutBtn" onclick="finishWorkoutSession()" disabled>Закончить тренировку</button>
   </div>
+  <button class="btn danger" id="cancelWorkoutBtn" style="width:100%;margin-top:8px" onclick="cancelWorkoutSession()" disabled>Отменить тренировку</button>
  </div>
  <div id="exerciseList"></div>
  <button class="btn primary" style="width:100%;margin-top:8px" onclick="saveWorkout()">Сохранить тренировку</button>
@@ -201,7 +202,10 @@ details summary::-webkit-details-marker{display:none}
  <div class="card"><h2>Длительность тренировок</h2><div id="sessionProgress"></div></div>
  <div class="card"><h2>Личные рекорды</h2><div id="records"></div></div>
  <div class="card"><h2>Объём по группам</h2><div id="priorityVolume"></div><div id="volume"></div></div>
- <div class="card"><h2>История записей</h2><div id="history"></div></div>
+</section>
+<section id="historyPage" class="page">
+ <h1>История тренировок</h1><p class="muted tiny">Завершённые тренировки · от новых к старым</p>
+ <div id="workoutHistory"></div>
 </section>
 </main>
 <nav>
@@ -210,6 +214,7 @@ details summary::-webkit-details-marker{display:none}
 <button data-page="workoutPage"><strong>＋</strong>Тренировка</button>
 <button data-page="breakPage"><strong>◷</strong>Перерывы</button>
 <button data-page="progressPage"><strong>↗</strong>Прогресс</button>
+<button data-page="historyPage"><strong>▤</strong>История</button>
 </nav>
 <input type="file" id="importFile" accept="application/json" hidden>
 <script>
@@ -222,10 +227,17 @@ const programs={
 let data=load(), selectedDate='2026-12-20', viewYear=2026, viewMonth=11, activeType='A', draft={};
 let progressRange=30;
 function setProgressRange(days){progressRange=days;renderProgress();}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY))||{logs:[]};if(!Array.isArray(v.logs))v.logs=[];if(!Array.isArray(v.missedDates))v.missedDates=[];if(!Array.isArray(v.workoutSessions))v.workoutSessions=[];if(!('activeWorkout' in v))v.activeWorkout=null;if(v.activeWorkout&&!Array.isArray(v.activeWorkout.breaks))v.activeWorkout.breaks=[];return v}catch(e){return {logs:[],missedDates:[],workoutSessions:[],activeWorkout:null}}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY))||{logs:[]};if(!Array.isArray(v.logs))v.logs=[];if(!Array.isArray(v.missedDates))v.missedDates=[];if(!Array.isArray(v.workoutSessions))v.workoutSessions=[];if(!('activeWorkout' in v))v.activeWorkout=null;if(v.activeWorkout&&!Array.isArray(v.activeWorkout.breaks))v.activeWorkout.breaks=[];
+ if(!Array.isArray(v.completedWorkouts)){
+  v.completedWorkouts=[];const used=new Set();
+  (v.workoutSessions||[]).forEach(session=>{const matching=v.logs.filter(l=>!used.has(l.id)&&(l.dateKey||'')===session.dateKey&&l.type===session.type);matching.forEach(l=>used.add(l.id));v.completedWorkouts.push({id:'history-'+(session.id||Date.now()+Math.random()),dateKey:session.dateKey,type:session.type,sessionId:session.id||null,sets:matching.map(l=>({...l}))});});
+  const groups={};v.logs.filter(l=>!used.has(l.id)).forEach(l=>{const k=(l.dateKey||'2026-12-01')+'|'+(l.type||'A');(groups[k]||(groups[k]=[])).push(l)});
+  Object.entries(groups).forEach(([k,sets])=>{const [dateKey,type]=k.split('|');v.completedWorkouts.push({id:'history-'+Date.now()+'-'+Math.random().toString(36).slice(2),dateKey,type,sessionId:null,sets:sets.map(l=>({...l}))})});
+ }
+ return v}catch(e){return {logs:[],missedDates:[],workoutSessions:[],completedWorkouts:[],activeWorkout:null}}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
 function allExercises(){return [...new Set(Object.values(programs).flat().map(x=>x[0]))]}
-function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='progressPage')renderProgress();if(page==='calendarPage')renderCalendar();if(page==='home')renderHome();if(page==='breakPage')renderBreakPage()}
+function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='progressPage')renderProgress();if(page==='calendarPage')renderCalendar();if(page==='home')renderHome();if(page==='breakPage')renderBreakPage();if(page==='historyPage')renderWorkoutHistory()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
 function openWorkout(type){activeType=type;nav('workoutPage');renderWorkout()}
 function renderWorkout(){
@@ -263,23 +275,40 @@ function renderSessionControls(){
   : 'Тренировка ещё не начата';
  document.getElementById('startWorkoutBtn').disabled=active;
  document.getElementById('finishWorkoutBtn').disabled=!active;
+ const cancel=document.getElementById('cancelWorkoutBtn');if(cancel)cancel.disabled=!active;
  if(sessionTicker){clearInterval(sessionTicker);sessionTicker=null;}
  if(active)sessionTicker=setInterval(()=>{const el=document.getElementById('sessionClock');if(el)el.textContent=clockText(elapsedWorkoutSeconds());},1000);
 }
 function startWorkoutSession(){
  if(data.activeWorkout){renderSessionControls();return;}
- // Every new workout starts with a clean rest-break list; previous session breaks stay archived in workoutSessions.
- data.activeWorkout={startedAt:new Date().toISOString(),dateKey:selectedDate,type:activeType,breaks:[],activeBreak:null};
+ if(!confirm('Начать новую тренировку?'))return;
+ // A unique workoutId ties entered sets to this session so an accidental session can be discarded safely.
+ data.activeWorkout={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),startedAt:new Date().toISOString(),dateKey:selectedDate,type:activeType,breaks:[],activeBreak:null};
  persist();renderSessionControls();
  if(document.getElementById('breakPage').classList.contains('active'))renderBreakPage();
 }
+function cancelWorkoutSession(){
+ const active=data.activeWorkout;if(!active)return;
+ if(!confirm('Отменить текущую тренировку? Она не попадёт в историю и прогресс. Все её подходы и перерывы будут удалены.'))return;
+ if(breakTicker){clearInterval(breakTicker);breakTicker=null;}
+ const workoutId=active.id;
+ if(workoutId){data.logs=(data.logs||[]).filter(l=>l.workoutId!==workoutId);data.completedWorkouts=(data.completedWorkouts||[]).filter(w=>w.id!==workoutId);}
+ data.activeWorkout=null;
+ persist();renderSessionControls();renderBreakPage();renderWorkoutHistory();
+ alert('Тренировка отменена. Данные этой сессии не сохранены.');
+}
 function finishWorkoutSession(){
  if(!data.activeWorkout)return;
+ if(!confirm('Завершить и сохранить эту тренировку?'))return;
  if(data.activeWorkout.activeBreak)completeBreak(true);
  const finishedAt=new Date().toISOString();
  const duration=elapsedWorkoutSeconds();
  const breaks=[...(data.activeWorkout.breaks||[])];
- data.workoutSessions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),dateKey:data.activeWorkout.dateKey,type:data.activeWorkout.type,startedAt:data.activeWorkout.startedAt,finishedAt,durationSeconds:duration,breaks,totalBreakSeconds:breaks.reduce((sum,b)=>sum+b.durationSeconds,0)});
+ const sessionId=crypto.randomUUID?crypto.randomUUID():String(Date.now());
+ data.workoutSessions.push({id:sessionId,dateKey:data.activeWorkout.dateKey,type:data.activeWorkout.type,startedAt:data.activeWorkout.startedAt,finishedAt,durationSeconds:duration,breaks,totalBreakSeconds:breaks.reduce((sum,b)=>sum+b.durationSeconds,0)});
+ const pending=[...(data.completedWorkouts||[])].reverse().find(w=>!w.sessionId&&w.dateKey===data.activeWorkout.dateKey&&w.type===data.activeWorkout.type);
+ if(pending)pending.sessionId=sessionId;
+ else data.completedWorkouts.push({id:data.activeWorkout.id||sessionId,dateKey:data.activeWorkout.dateKey,type:data.activeWorkout.type,sessionId,sets:[]});
  data.activeWorkout=null;
  persist();renderSessionControls();
  alert(`Тренировка завершена. Время: ${clockText(duration)}`);
@@ -301,6 +330,7 @@ function breakElapsedSeconds(b){
 function startBreak(){
  if(!data.activeWorkout){alert('Сначала нажми «Начать тренировку» на странице «Тренировка».');return;}
  if(data.activeWorkout.activeBreak){renderBreakPage();return;}
+ if(!confirm('Запустить перерыв?'))return;
  const duration=Number(document.getElementById('breakMinutes').value)||120;
  const now=Date.now();
  data.activeWorkout.activeBreak={startedAt:new Date(now).toISOString(),endsAt:new Date(now+duration*1000).toISOString(),durationSeconds:duration};
@@ -317,7 +347,7 @@ function completeBreak(early=false){
  if(breakTicker){clearInterval(breakTicker);breakTicker=null;}
  persist();renderBreakPage();
 }
-function finishBreakEarly(){completeBreak(true)}
+function finishBreakEarly(){if(confirm('Завершить текущий перерыв и сохранить его длительность?'))completeBreak(true)}
 function renderBreakPage(){
  const active=data.activeWorkout;
  const breaks=active?(active.breaks||[]):[];
@@ -336,7 +366,7 @@ function renderBreakPage(){
  document.getElementById('breakCount').textContent=`${breaks.length} ${breaks.length===1?'перерыв':breaks.length>=2&&breaks.length<=4?'перерыва':'перерывов'}`;
  document.getElementById('breakHistoryCount').textContent=`${breaks.length} записей`;
  const history=document.getElementById('breakHistory');
- history.innerHTML=breaks.length?breaks.map((b,i)=>`<div class="break-entry"><div><b>Перерыв ${i+1}</b><div class="tiny muted">${new Date(b.startedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})} — ${new Date(b.completedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div></div><strong>${fmtBreakTime(b.durationSeconds)}</strong></div>`).join(''):'<div class="empty">Перерывов пока нет.</div>';
+ history.innerHTML=breaks.length?breaks.map((b,i)=>`<div class="break-entry"><div><b>Перерыв ${i+1}</b><div class="tiny muted">${new Date(b.startedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})} — ${new Date(b.completedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div></div><strong>${fmtBreakTime(b.durationSeconds)}</strong><button class="smallbtn danger" onclick="deleteActiveBreak(${i})" aria-label="Удалить перерыв ${i+1}">×</button></div>`).join(''):'<div class="empty">Перерывов пока нет.</div>';
  if(breakTicker){clearInterval(breakTicker);breakTicker=null;}
  if(running)breakTicker=setInterval(()=>{
   const remain=currentBreakSeconds();
@@ -344,12 +374,24 @@ function renderBreakPage(){
   if(remain<=0)completeBreak(false);
  },250);
 }
+function deleteActiveBreak(index){
+ if(!data.activeWorkout||!Array.isArray(data.activeWorkout.breaks)||!data.activeWorkout.breaks[index])return;
+ if(!confirm('Удалить этот перерыв? Общее время будет пересчитано.'))return;
+ data.activeWorkout.breaks.splice(index,1);persist();renderBreakPage();
+}
+function deleteArchivedBreak(sessionId,index){
+ const session=(data.workoutSessions||[]).find(x=>x.id===sessionId);if(!session||!session.breaks||!session.breaks[index])return;
+ if(!confirm('Удалить этот перерыв из завершённой тренировки?'))return;
+ session.breaks.splice(index,1);session.totalBreakSeconds=session.breaks.reduce((sum,b)=>sum+(Number(b.durationSeconds)||0),0);
+ persist();renderWorkoutHistory();renderProgress();
+}
 function addSet(holder,name,n){const isPlank=name==='Планка';const row=document.createElement('div');row.className='setrow';row.innerHTML=`<input type="number" min="0" step="0.5" placeholder="${isPlank?'Вес (необязательно)':'Вес, кг'}" aria-label="Вес"><input type="number" min="1" step="1" placeholder="${isPlank?'Секунды':'Повторы'}" aria-label="${isPlank?'Секунды':'Повторы'}"><button class="smallbtn" aria-label="Удалить подход">×</button>`;row.dataset.exercise=name;row.querySelector('button').onclick=()=>row.remove();holder.appendChild(row)}
 function saveWorkout(){
- let added=0;
- document.querySelectorAll('#exerciseList .setrow').forEach(row=>{let w=Number(row.children[0].value),r=Number(row.children[1].value);if((w>0||row.dataset.exercise==='Планка')&&r>0){data.logs.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),date:Number(selectedDate.slice(8,10)),dateKey:selectedDate,type:activeType,exercise:row.dataset.exercise,weight:w,reps:r,created:new Date().toISOString()});added++}});
+ let added=0;const workoutId=data.activeWorkout?.id||(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()));const sets=[];
+ document.querySelectorAll('#exerciseList .setrow').forEach(row=>{let w=Number(row.children[0].value),r=Number(row.children[1].value);if((w>0||row.dataset.exercise==='Планка')&&r>0){const log={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),workoutId,date:Number(selectedDate.slice(8,10)),dateKey:selectedDate,type:activeType,exercise:row.dataset.exercise,weight:w,reps:r,created:new Date().toISOString()};data.logs.push(log);sets.push({...log});added++}});
  if(!added){alert('Заполни хотя бы один подход.');return}
- persist();alert(`Сохранено подходов: ${added}`);nav('progressPage');
+ data.completedWorkouts=data.completedWorkouts||[];const linkedSession=[...(data.workoutSessions||[])].reverse().find(w=>w.dateKey===selectedDate&&w.type===activeType&&!(data.completedWorkouts||[]).some(h=>h.sessionId===w.id));data.completedWorkouts.push({id:workoutId,dateKey:selectedDate,type:activeType,sessionId:linkedSession?linkedSession.id:null,sets});
+ persist();alert(`Сохранено подходов: ${added}`);nav('historyPage');
 }
 
 const MIN_MONTH=2026*12+11,MAX_MONTH=2027*12+11;
@@ -506,7 +548,22 @@ function renderProgress(){
  // Personal records and history remain all-time, independent of the selected chart period.
  let best={};data.logs.forEach(l=>{if(!best[l.exercise]||(l.exercise==='Планка'?l.reps>best[l.exercise].reps:l.weight>best[l.exercise].weight))best[l.exercise]=l});
  document.getElementById('records').innerHTML=Object.keys(best).length?Object.values(best).map(l=>`<div class="log row"><span>${l.exercise}</span><b>${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</b></div>`).join(''):'<div class="empty">Рекорды появятся после первых тренировок.</div>';
- document.getElementById('history').innerHTML=data.logs.length?[...data.logs].reverse().map(l=>{const key=keyOf(l);return `<div class="log"><div class="row"><b>${l.exercise}</b><span><button class="smallbtn" onclick="editLog('${l.id}')">Изменить</button> <button class="smallbtn" onclick="deleteLog('${l.id}')">Удалить</button></span></div><span class="muted tiny">${key?formatDate(key):'Дата не указана'} · ${l.type} · ${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</span></div>`}).join(''):'<div class="empty">История пока пустая.</div>';
+
+}
+
+
+function renderWorkoutHistory(){
+ const host=document.getElementById('workoutHistory');if(!host)return;
+ const items=[...(data.completedWorkouts||[])].sort((a,b)=>(b.dateKey||'').localeCompare(a.dateKey||''));
+ if(!items.length){host.innerHTML='<div class="card empty">Завершённых тренировок пока нет.</div>';return;}
+ host.innerHTML=items.map(w=>{const sets=w.sets||[],byExercise={};sets.forEach(x=>(byExercise[x.exercise]||(byExercise[x.exercise]=[])).push(x));const details=Object.entries(byExercise).map(([name,rows])=>`<div class="log"><b>${name} · ${rows.length} ${rows.length===1?'подход':rows.length>=2&&rows.length<=4?'подхода':'подходов'}</b>${rows.map((r,i)=>`<div class="tiny muted">${i+1}. ${name==='Планка'?(Number(r.reps)||0)+' сек.':`${Number(r.weight)||0} кг × ${Number(r.reps)||0} повторений`}</div>`).join('')}</div>`).join('');const session=(data.workoutSessions||[]).find(x=>x.id===w.sessionId);const breakRows=session?.breaks||[];const date=w.dateKey?formatDate(w.dateKey):'Дата не указана';return `<details class="card history-card"><summary><span><b>${date} · ${w.type==='A'?'Силовая А':'Поддерживающая Б'}</b><span class="tiny muted"> · ${sets.length} подходов</span></span></summary><div class="history-content">${details||'<div class="empty">В этой записи нет сохранённых подходов.</div>'}${session?`<div class="tiny muted">Длительность: ${clockText(Math.max(0,Number(session.durationSeconds)||0))} · Перерывы: ${fmtBreakTime(Math.max(0,Number(session.totalBreakSeconds)||0))}</div>`:''}${breakRows.length?`<div class="log"><b>Перерывы</b>${breakRows.map((b,i)=>`<div class="break-entry"><span class="tiny muted">Перерыв ${i+1}</span><strong>${fmtBreakTime(b.durationSeconds)}</strong><button class="smallbtn danger" onclick="deleteArchivedBreak('${w.sessionId}',${i})" aria-label="Удалить перерыв ${i+1}">×</button></div>`).join('')}</div>`:''}<button class="smallbtn danger" onclick="deleteCompletedWorkout('${w.id}')">Удалить тренировку</button></div></details>`}).join('');
+}
+function deleteCompletedWorkout(id){
+ const w=(data.completedWorkouts||[]).find(x=>x.id===id);if(!w)return;
+ if(!confirm('Удалить эту тренировку, её подходы и связанные перерывы? Это также уберёт её вклад из прогресса.'))return;
+ const ids=new Set((w.sets||[]).map(x=>x.id));data.logs=data.logs.filter(l=>!ids.has(l.id)&&l.workoutId!==id);
+ if(w.sessionId)data.workoutSessions=data.workoutSessions.filter(x=>x.id!==w.sessionId);
+ data.completedWorkouts=data.completedWorkouts.filter(x=>x.id!==id);persist();renderWorkoutHistory();renderProgress();
 }
 
 function editLog(id){const item=data.logs.find(x=>x.id===id);if(!item)return;const w=prompt('Вес, кг:',item.weight);if(w===null)return;const r=prompt('Повторения:',item.reps);if(r===null)return;const nw=Number(w),nr=Number(r);if(!(nw>0&&nr>0)){alert('Введи положительные значения.');return}item.weight=nw;item.reps=nr;persist();renderProgress()}
