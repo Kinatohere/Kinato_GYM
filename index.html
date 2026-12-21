@@ -8,26 +8,26 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KINATO GYM">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>KINATO GYM</title>
 <style>
 :root{color-scheme:dark;--bg:#080808;--panel:#111111;--panel2:#1b1b1b;--line:#383838;--muted:#bdbdbd;--text:#ffffff;--lime:#e60012;--blue:#e60012;--orange:#e60012;--red:#e60012}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#121923 0,#0d1015 230px);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#10151deF;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #29313d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#080808 0,#0d0d0d 230px);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#080808ee;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #383838}
 .brand{font-weight:900;letter-spacing:1.6px;font-size:19px}.brand span{color:var(--lime)}.sub{font-size:11px;color:var(--muted);margin-top:3px}
 main{max-width:760px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
 h1{font-size:24px;margin:6px 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
-.muted{color:var(--muted)}.tiny{font-size:12px}.card{background:linear-gradient(145deg,#1b222d,#151a22);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 8px 24px #0002}
+.muted{color:var(--muted)}.tiny{font-size:12px}.card{background:linear-gradient(145deg,#171717,#111111);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 8px 24px #0002}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:14px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tab,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 9px;font-weight:650}.tab.active{background:var(--lime);color:#11170c;border-color:var(--lime)}.btn.primary{background:var(--lime);color:#11170c;border:0}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}button{cursor:pointer;font:inherit}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tab,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 9px;font-weight:650}.tab.active{background:var(--lime);color:#111111;border-color:var(--lime)}.btn.primary{background:var(--lime);color:#111111;border:0}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}button{cursor:pointer;font:inherit}
 .monthbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.monthbar strong{font-size:17px}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dow{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}.day{min-height:58px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 3px;text-align:center;color:var(--text);font-size:13px}.day.blank{visibility:hidden}.day.selected{outline:2px solid var(--lime)}.day .mark{display:block;font-size:9px;line-height:1.2;margin-top:5px;color:var(--muted);overflow-wrap:anywhere}.day.strength{background:#1b2b3f}.day.support{background:#1c3025}.day.shift{background:#342a1b}.day.rest{background:#1c222b}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dow{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}.day{min-height:58px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 3px;text-align:center;color:var(--text);font-size:13px}.day.blank{visibility:hidden}.day.selected{outline:2px solid var(--lime)}.day .mark{display:block;font-size:9px;line-height:1.2;margin-top:5px;color:var(--muted);overflow-wrap:anywhere}.day.strength{background:#e60012}.day.support{background:#f4f1eb}.day.shift{background:#555555}.day.rest{background:#111111}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 9px;font-size:11px;background:var(--panel2);color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%}.strength .dot{background:var(--blue)}.support .dot{background:var(--lime)}.shift .dot{background:var(--orange)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#10151c;color:var(--text);padding:12px;border-radius:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #719b5b}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#151b23}.setrow{display:grid;grid-template-columns:1fr 1fr 34px;gap:7px;margin:7px 0}.setrow input{padding:9px}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px}.progressbar{height:8px;background:#303846;border-radius:99px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#080808;color:var(--text);padding:12px;border-radius:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #e60012}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#171717}.setrow{display:grid;grid-template-columns:1fr 1fr 34px;gap:7px;margin:7px 0}.setrow input{padding:9px}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px}.progressbar{height:8px;background:#383838;border-radius:99px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .log{padding:11px 0;border-bottom:1px solid var(--line)}.log:last-child{border:0}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#111720f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}nav button strong{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--lime)}
-.notice{background:#282518;border:1px solid #65512a;color:#ffe0a2;padding:12px;border-radius:12px;font-size:12px;line-height:1.45}
-.chart{width:100%;height:180px;background:#111720;border-radius:12px}.chart text{fill:#9ba7b7;font-size:10px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#080808ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}nav button strong{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--lime)}
+.notice{background:#171717;border:1px solid #555555;color:#ffffff;padding:12px;border-radius:12px;font-size:12px;line-height:1.45}
+.chart{width:100%;height:180px;background:#111111;border-radius:12px}.chart text{fill:#bdbdbd;font-size:10px}
 @media(min-width:650px){main{padding:22px}.day{min-height:76px}.tabs{max-width:520px}}
 
 /* KINATO GYM — Japanese monochrome + vermilion theme */
@@ -74,10 +74,10 @@ nav button{color:#aaa}nav button.active{color:#e60012}
 .monthbar select{max-width:210px;text-align:center;font-weight:800}
 .day.missed{border-color:#e60012;background:#26090c}
 .day.completed{border-color:#fff}
-.day.missed .mark{color:#ff5965}
+.day.missed .mark{color:#e60012}
 .day-actions{display:grid;gap:8px;margin-top:12px}
 .miss-button{background:#26090c!important;border-color:#e60012!important;color:#fff!important}
-.status-missed{color:#ff5965;font-weight:800}
+.status-missed{color:#e60012;font-weight:800}
 .status-complete{color:#fff;font-weight:800}
 .missed-legend{border-color:#e60012;color:#fff}
 </style>
@@ -174,13 +174,13 @@ function isCompleted(key){
 function isMissed(key){return data.missedDates.includes(key)}
 function changeMonth(delta){
  let n=viewYear*12+viewMonth+delta;if(n<MIN_MONTH||n>MAX_MONTH)return;
- viewYear=Math.floor(n/12);viewMonth=n%12;selectedDate=dateKey(viewYear,viewMonth,1);renderCalendar();
+ viewYear=Math.floor(n/12);viewMonth=n%12;renderCalendar();
 }
 document.getElementById('prevMonth').onclick=()=>changeMonth(-1);
 document.getElementById('nextMonth').onclick=()=>changeMonth(1);
 const monthSelect=document.getElementById('monthSelect');
 for(let n=MIN_MONTH;n<=MAX_MONTH;n++){const y=Math.floor(n/12),m=n%12,o=document.createElement('option');o.value=`${y}-${pad2(m+1)}`;o.textContent=`${MONTH_NAMES[m]} ${y}`;monthSelect.appendChild(o);}
-monthSelect.onchange=()=>{const [y,m]=monthSelect.value.split('-').map(Number);viewYear=y;viewMonth=m-1;selectedDate=dateKey(viewYear,viewMonth,1);renderCalendar()};
+monthSelect.onchange=()=>{const [y,m]=monthSelect.value.split('-').map(Number);viewYear=y;viewMonth=m-1;renderCalendar()};
 function toggleMissed(key){
  if(isCompleted(key))return;
  data.missedDates=data.missedDates||[];
@@ -228,7 +228,7 @@ function renderProgress(){
   let metric=x=>ex==='Планка'?x.reps:x.weight;let unit=ex==='Планка'?'сек.':'кг';let max=Math.max(...arr.map(metric)),min=Math.min(...arr.map(metric)),range=Math.max(1,max-min),W=320,H=160,pad=25;
   let pts=arr.map((x,i)=>[pad+(arr.length===1?0:i*(W-2*pad)/(arr.length-1)),H-pad-(metric(x)-min)/range*(H-2*pad)]);
   let poly=pts.map(p=>p.join(',')).join(' ');
-  wrap.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#3b4655"/><polyline points="${poly}" fill="none" stroke="#e60012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e60012"><title>${metric(arr[i])} ${unit}</title></circle>`).join('')}<text x="${pad}" y="14">${max} ${unit}</text><text x="${pad}" y="${H-5}">${arr[0].date}.12</text><text x="${W-pad-25}" y="${H-5}">${arr[arr.length-1].date}.12</text></svg><p class="tiny muted">Точки — записанные рабочие подходы.</p>`;
+  wrap.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#383838"/><polyline points="${poly}" fill="none" stroke="#e60012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e60012"><title>${metric(arr[i])} ${unit}</title></circle>`).join('')}<text x="${pad}" y="14">${max} ${unit}</text><text x="${pad}" y="${H-5}">${arr[0].date}.12</text><text x="${W-pad-25}" y="${H-5}">${arr[arr.length-1].date}.12</text></svg><p class="tiny muted">Точки — записанные рабочие подходы.</p>`;
  }
  const groups={};data.logs.forEach(l=>{let group=programs.A.concat(programs.B).find(e=>e[0]===l.exercise)?.[1]||'Другое';groups[group]=(groups[group]||0)+1});
  const chest=groups['Грудь']||0, back=groups['Спина']||0;
