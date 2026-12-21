@@ -1,10 +1,10 @@
 {
-  "name": "GYM TRACKER — Тренировочный дневник",
-  "short_name": "GYM TRACKER",
+  "name": "Kinato GYM",
+  "short_name": "Kinato GYM",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0d1015",
-  "theme_color": "#101318",
+  "background_color": "#080808",
+  "theme_color": "#080808",
   "lang": "ru",
   "icons": [
     {
