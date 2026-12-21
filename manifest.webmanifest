@@ -1,0 +1,21 @@
+{
+  "name": "GYM TRACKER — Тренировочный дневник",
+  "short_name": "GYM TRACKER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1015",
+  "theme_color": "#101318",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
