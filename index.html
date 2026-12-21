@@ -25,7 +25,7 @@ h1{font-size:24px;margin:6px 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-siz
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 9px;font-size:11px;background:var(--panel2);color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%}.strength .dot{background:var(--blue)}.support .dot{background:var(--lime)}.shift .dot{background:var(--orange)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#080808;color:var(--text);padding:12px;border-radius:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #e60012}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#171717}.setrow{display:grid;grid-template-columns:1fr 1fr 34px;gap:7px;margin:7px 0}.setrow input{padding:9px}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px}.progressbar{height:8px;background:#383838;border-radius:99px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .log{padding:11px 0;border-bottom:1px solid var(--line)}.log:last-child{border:0}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#080808ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}nav button strong{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--lime)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#080808ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px}nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}nav button strong{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--lime)}
 .notice{background:#171717;border:1px solid #555555;color:#ffffff;padding:12px;border-radius:12px;font-size:12px;line-height:1.45}
 .chart{width:100%;height:180px;background:#111111;border-radius:12px}.chart text{fill:#bdbdbd;font-size:10px}
 @media(min-width:650px){main{padding:22px}.day{min-height:76px}.tabs{max-width:520px}}
@@ -102,13 +102,41 @@ nav button{color:#aaa}nav button.active{color:#e60012}
 .metric-head span{font-size:11px;color:#aaa}
 .metric-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .metric-chart{display:block;width:100%;min-width:310px;height:auto;max-height:180px}
+
+.period-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.period-picker button{border:1px solid #444;background:#111;color:#ddd;border-radius:10px;padding:11px 6px;font:inherit;font-size:13px}
+.period-picker button.active{background:#e60012;border-color:#e60012;color:#fff;font-weight:700}
+.volume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.volume-stat{background:#191919;border:1px solid #383838;border-radius:14px;padding:14px;min-width:0}
+.volume-stat b{display:block;font-size:28px;line-height:1.2;color:#fff;margin-bottom:8px}
+.volume-stat span{font-size:12px;color:#bbb}
+
+.session-card{margin:14px 0 18px;text-align:center;border-color:#444}
+.session-label{font-size:10px;letter-spacing:2px;color:#aaa;font-weight:700}
+.session-clock{font-size:42px;font-weight:800;letter-spacing:2px;color:#fff;font-variant-numeric:tabular-nums;margin:8px 0}
+.session-actions{margin-top:14px;gap:10px}
+.session-actions button{min-height:48px}
+.session-actions button:disabled{opacity:.42;filter:grayscale(1)}
+
+.break-card{text-align:center}
+.break-clock{font-size:58px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:12px 0;color:#fff}
+.break-total{font-size:38px;font-weight:800;letter-spacing:1px;color:#e60012;font-variant-numeric:tabular-nums;margin:8px 0}
+.break-history{margin-top:12px}
+.break-entry{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #333;gap:12px}
+.break-entry:last-child{border-bottom:0}
+.break-entry strong{font-variant-numeric:tabular-nums}
+details summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:700;padding:4px 0}
+details summary::-webkit-details-marker{display:none}
+
+#sessionProgress .metric-card{margin-top:12px}
+#sessionProgress .metric-chart{min-width:310px}
 </style>
 </head>
 <body>
-<header><div><div class="brand">KINATO <span>GYM</span></div><div class="sub">DISCIPLINE • TRAINING</div></div><button class="smallbtn" id="backupTop" aria-label="Экспорт резервной копии">↥</button></header>
+<header><div><div class="brand">KINATO <span>GYM</span></div></div><button class="smallbtn" id="backupTop" aria-label="Экспорт резервной копии">↥</button></header>
 <main>
 <section id="home" class="page active">
- <h1>ДИСЦИПЛИНА СОЗДАЁТ РЕЗУЛЬТАТ.</h1><p class="muted tiny">ТВОЙ ТРЕНИРОВОЧНЫЙ ДНЕВНИК</p><div class="mask-hero"><div class="mask-caption">KINATO <span>GYM</span></div></div>
+ <p class="muted tiny">ТВОЙ ТРЕНИРОВОЧНЫЙ ДНЕВНИК</p><div class="mask-hero"><div class="mask-caption">KINATO <span>GYM</span></div></div>
  <div class="stats"><div class="stat"><b id="statSessions">0</b><span>дней с тренировками</span></div><div class="stat"><b id="statSets">0</b><span>рабочих подходов</span></div><div class="stat"><b id="statPR">0</b><span>упражнений с рекордами</span></div><div class="stat missed-stat"><b id="statMissed">0</b><span>пропущено тренировок</span></div></div>
  <div class="card"><div class="row"><h2>Ближайшее по плану</h2><span class="pill">Декабрь</span></div><div id="nextPlan" class="muted">—</div></div>
  <div class="card"><h2>Быстрый старт</h2><div class="two"><button class="btn primary" onclick="openWorkout('A')">Тренировка А</button><button class="btn" onclick="openWorkout('B')">Тренировка Б</button></div><div class="two" style="margin-top:9px"><button class="btn ghost" onclick="document.getElementById('importFile').click()">↧ Импорт копии</button><button class="btn ghost" onclick="exportData()">↥ Экспорт копии</button></div><p class="tiny muted">*Рекорд — максимальный записанный вес в упражнении.</p></div>
@@ -122,12 +150,55 @@ nav button{color:#aaa}nav button.active{color:#e60012}
 <section id="workoutPage" class="page">
  <div class="row"><div><h1>Тренировка</h1><p class="muted tiny" id="workoutDate"></p></div><span class="pill" id="workoutType">А</span></div>
  <div class="two"><button class="btn" onclick="openWorkout('A')">Программа А</button><button class="btn" onclick="openWorkout('B')">Программа Б</button></div>
+ <div class="card session-card" id="sessionPanel">
+  <div class="session-label">ВРЕМЯ ТРЕНИРОВКИ</div>
+  <div class="session-clock" id="sessionClock">00:00:00</div>
+  <div class="tiny muted" id="sessionStatus">Тренировка ещё не начата</div>
+  <div class="two session-actions">
+   <button class="btn primary" id="startWorkoutBtn" onclick="startWorkoutSession()">Начать тренировку</button>
+   <button class="btn" id="finishWorkoutBtn" onclick="finishWorkoutSession()" disabled>Закончить тренировку</button>
+  </div>
+ </div>
  <div id="exerciseList"></div>
  <button class="btn primary" style="width:100%;margin-top:8px" onclick="saveWorkout()">Сохранить тренировку</button>
 </section>
+<section id="breakPage" class="page">
+ <h1>Перерывы</h1>
+ <p class="muted tiny" id="breakWorkoutInfo">Перерывы текущей тренировки</p>
+ <div class="card break-card">
+  <div class="session-label">ТАЙМЕР ПЕРЕРЫВА</div>
+  <div class="break-clock" id="breakClock">02:00</div>
+  <div class="field"><label for="breakMinutes">Через сколько закончится перерыв?</label>
+   <select id="breakMinutes">
+    <option value="30">30 секунд</option><option value="60">1 минута</option><option value="90">1 минута 30 секунд</option><option value="120" selected>2 минуты</option><option value="150">2 минуты 30 секунд</option><option value="180">3 минуты</option><option value="240">4 минуты</option><option value="300">5 минут</option><option value="600">10 минут</option>
+   </select>
+  </div>
+  <button class="btn primary" id="startBreakBtn" style="width:100%" onclick="startBreak()">Начать перерыв</button>
+  <button class="btn" id="stopBreakBtn" style="width:100%;margin-top:8px" onclick="finishBreakEarly()" disabled>Завершить перерыв</button>
+  <p class="tiny muted" id="breakStatus">Выбери длительность и начни перерыв.</p>
+ </div>
+ <div class="card">
+  <div class="row"><h2>Общее время перерывов</h2><span class="pill" id="breakCount">0 перерывов</span></div>
+  <div class="break-total" id="breakTotal">00:00</div>
+  <p class="tiny muted">Сумма всех завершённых перерывов текущей тренировки.</p>
+ </div>
+ <div class="card">
+  <details id="breakHistoryDetails">
+   <summary><span>Все перерывы</span><span class="muted tiny" id="breakHistoryCount">0 записей</span></summary>
+   <div id="breakHistory" class="break-history"><div class="empty">Перерывов пока нет.</div></div>
+  </details>
+ </div>
+</section>
 <section id="progressPage" class="page">
  <h1>Прогресс</h1><p class="muted tiny">Рабочие веса, рекорды и объём</p>
- <div class="card"><h2>Динамика упражнения</h2><div class="field"><label>Выбери упражнение</label><select id="chartExercise" onchange="renderProgress()"></select></div><div id="chartWrap"></div></div>
+ <div class="card"><h2>Динамика упражнения</h2><div class="field"><label>Выбери упражнение</label><select id="chartExercise" onchange="renderProgress()"></select></div>
+ <div class="period-picker" role="group" aria-label="Период графиков">
+  <button type="button" data-range="7" onclick="setProgressRange(7)">Неделя</button>
+  <button type="button" data-range="30" onclick="setProgressRange(30)">Месяц</button>
+  <button type="button" data-range="90" onclick="setProgressRange(90)">3 месяца</button>
+ </div>
+ <div id="chartWrap"></div></div>
+ <div class="card"><h2>Длительность тренировок</h2><div id="sessionProgress"></div></div>
  <div class="card"><h2>Личные рекорды</h2><div id="records"></div></div>
  <div class="card"><h2>Объём по группам</h2><div id="priorityVolume"></div><div id="volume"></div></div>
  <div class="card"><h2>История записей</h2><div id="history"></div></div>
@@ -137,6 +208,7 @@ nav button{color:#aaa}nav button.active{color:#e60012}
 <button class="active" data-page="home"><strong>⌂</strong>Главная</button>
 <button data-page="calendarPage"><strong>▦</strong>Календарь</button>
 <button data-page="workoutPage"><strong>＋</strong>Тренировка</button>
+<button data-page="breakPage"><strong>◷</strong>Перерывы</button>
 <button data-page="progressPage"><strong>↗</strong>Прогресс</button>
 </nav>
 <input type="file" id="importFile" accept="application/json" hidden>
@@ -148,13 +220,16 @@ const programs={
  B:[['Жим лёжа','Грудь',3,'6–10'],['Бабочка','Грудь',2,'12–15'],['Тяга вертикального блока','Спина',3,'8–12'],['Разведения гантелей в стороны','Плечи',2,'12–20'],['Сгибания ног в тренажёре','Ноги',3,'10–15'],['Жим платформы носками','Икры',3,'12–20'],['Сгибания на бицепс на скамье Скотта','Бицепс',2,'10–12'],['Планка','Кор',3,'30–60 сек']]
 };
 let data=load(), selectedDate='2026-12-20', viewYear=2026, viewMonth=11, activeType='A', draft={};
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY))||{logs:[]};if(!Array.isArray(v.logs))v.logs=[];if(!Array.isArray(v.missedDates))v.missedDates=[];return v}catch(e){return {logs:[],missedDates:[]}}}
+let progressRange=30;
+function setProgressRange(days){progressRange=days;renderProgress();}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY))||{logs:[]};if(!Array.isArray(v.logs))v.logs=[];if(!Array.isArray(v.missedDates))v.missedDates=[];if(!Array.isArray(v.workoutSessions))v.workoutSessions=[];if(!('activeWorkout' in v))v.activeWorkout=null;if(v.activeWorkout&&!Array.isArray(v.activeWorkout.breaks))v.activeWorkout.breaks=[];return v}catch(e){return {logs:[],missedDates:[],workoutSessions:[],activeWorkout:null}}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
 function allExercises(){return [...new Set(Object.values(programs).flat().map(x=>x[0]))]}
-function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='progressPage')renderProgress();if(page==='calendarPage')renderCalendar();if(page==='home')renderHome()}
+function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='progressPage')renderProgress();if(page==='calendarPage')renderCalendar();if(page==='home')renderHome();if(page==='breakPage')renderBreakPage()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
 function openWorkout(type){activeType=type;nav('workoutPage');renderWorkout()}
 function renderWorkout(){
+ renderSessionControls();
  document.getElementById('workoutType').textContent=activeType;
  const plan=getPlan(selectedDate);document.getElementById('workoutDate').textContent=`${formatDate(selectedDate)} · ${plan.label}`;
  const root=document.getElementById('exerciseList');root.innerHTML='';
@@ -167,6 +242,107 @@ function renderWorkout(){
   for(let n=0;n<ex[2];n++) addSet(holder,ex[0],n);
   box.querySelector('[data-add]').onclick=()=>addSet(holder,ex[0],holder.children.length);
  });
+}
+
+let sessionTicker=null;
+function elapsedWorkoutSeconds(){
+ if(!data.activeWorkout||!data.activeWorkout.startedAt)return 0;
+ return Math.max(0,Math.floor((Date.now()-new Date(data.activeWorkout.startedAt).getTime())/1000));
+}
+function clockText(total){
+ const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),sec=total%60;
+ return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function renderSessionControls(){
+ const clock=document.getElementById('sessionClock');
+ if(!clock)return;
+ const active=!!data.activeWorkout;
+ clock.textContent=clockText(elapsedWorkoutSeconds());
+ document.getElementById('sessionStatus').textContent=active
+  ? `Идёт ${data.activeWorkout.type==='A'?'тренировка А':'тренировка Б'} · начата ${new Date(data.activeWorkout.startedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`
+  : 'Тренировка ещё не начата';
+ document.getElementById('startWorkoutBtn').disabled=active;
+ document.getElementById('finishWorkoutBtn').disabled=!active;
+ if(sessionTicker){clearInterval(sessionTicker);sessionTicker=null;}
+ if(active)sessionTicker=setInterval(()=>{const el=document.getElementById('sessionClock');if(el)el.textContent=clockText(elapsedWorkoutSeconds());},1000);
+}
+function startWorkoutSession(){
+ if(data.activeWorkout){renderSessionControls();return;}
+ // Every new workout starts with a clean rest-break list; previous session breaks stay archived in workoutSessions.
+ data.activeWorkout={startedAt:new Date().toISOString(),dateKey:selectedDate,type:activeType,breaks:[],activeBreak:null};
+ persist();renderSessionControls();
+ if(document.getElementById('breakPage').classList.contains('active'))renderBreakPage();
+}
+function finishWorkoutSession(){
+ if(!data.activeWorkout)return;
+ if(data.activeWorkout.activeBreak)completeBreak(true);
+ const finishedAt=new Date().toISOString();
+ const duration=elapsedWorkoutSeconds();
+ const breaks=[...(data.activeWorkout.breaks||[])];
+ data.workoutSessions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),dateKey:data.activeWorkout.dateKey,type:data.activeWorkout.type,startedAt:data.activeWorkout.startedAt,finishedAt,durationSeconds:duration,breaks,totalBreakSeconds:breaks.reduce((sum,b)=>sum+b.durationSeconds,0)});
+ data.activeWorkout=null;
+ persist();renderSessionControls();
+ alert(`Тренировка завершена. Время: ${clockText(duration)}`);
+}
+
+let breakTicker=null;
+function fmtBreakTime(total){
+ const m=Math.floor(total/60),sec=total%60;
+ return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+function currentBreakSeconds(){
+ const b=data.activeWorkout&&data.activeWorkout.activeBreak;
+ if(!b)return 0;
+ return Math.max(0,Math.ceil((new Date(b.endsAt).getTime()-Date.now())/1000));
+}
+function breakElapsedSeconds(b){
+ return Math.max(0,Math.min(b.durationSeconds,Math.floor((Date.now()-new Date(b.startedAt).getTime())/1000)));
+}
+function startBreak(){
+ if(!data.activeWorkout){alert('Сначала нажми «Начать тренировку» на странице «Тренировка».');return;}
+ if(data.activeWorkout.activeBreak){renderBreakPage();return;}
+ const duration=Number(document.getElementById('breakMinutes').value)||120;
+ const now=Date.now();
+ data.activeWorkout.activeBreak={startedAt:new Date(now).toISOString(),endsAt:new Date(now+duration*1000).toISOString(),durationSeconds:duration};
+ persist();renderBreakPage();
+}
+function completeBreak(early=false){
+ if(!data.activeWorkout||!data.activeWorkout.activeBreak)return;
+ const b=data.activeWorkout.activeBreak;
+ const elapsed=early?breakElapsedSeconds(b):b.durationSeconds;
+ const completedAt=new Date().toISOString();
+ data.activeWorkout.breaks=data.activeWorkout.breaks||[];
+ data.activeWorkout.breaks.push({startedAt:b.startedAt,completedAt,durationSeconds:elapsed,plannedSeconds:b.durationSeconds});
+ data.activeWorkout.activeBreak=null;
+ if(breakTicker){clearInterval(breakTicker);breakTicker=null;}
+ persist();renderBreakPage();
+}
+function finishBreakEarly(){completeBreak(true)}
+function renderBreakPage(){
+ const active=data.activeWorkout;
+ const breaks=active?(active.breaks||[]):[];
+ const running=!!(active&&active.activeBreak);
+ const left=running?currentBreakSeconds():0;
+ document.getElementById('breakClock').textContent=running?fmtBreakTime(left):'00:00';
+ document.getElementById('breakWorkoutInfo').textContent=active
+  ? `Текущая сессия · ${active.type==='A'?'Тренировка А':'Тренировка Б'}`
+  : 'Тренировка не запущена';
+ document.getElementById('startBreakBtn').disabled=running||!active;
+ document.getElementById('breakMinutes').disabled=running||!active;
+ document.getElementById('stopBreakBtn').disabled=!running;
+ document.getElementById('breakStatus').textContent=running?'Перерыв идёт. По окончании он автоматически сохранится.':(active?'Выбери длительность и начни перерыв.':'Сначала начни тренировку на странице «Тренировка».');
+ const total=breaks.reduce((sum,b)=>sum+b.durationSeconds,0);
+ document.getElementById('breakTotal').textContent=fmtBreakTime(total);
+ document.getElementById('breakCount').textContent=`${breaks.length} ${breaks.length===1?'перерыв':breaks.length>=2&&breaks.length<=4?'перерыва':'перерывов'}`;
+ document.getElementById('breakHistoryCount').textContent=`${breaks.length} записей`;
+ const history=document.getElementById('breakHistory');
+ history.innerHTML=breaks.length?breaks.map((b,i)=>`<div class="break-entry"><div><b>Перерыв ${i+1}</b><div class="tiny muted">${new Date(b.startedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})} — ${new Date(b.completedAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div></div><strong>${fmtBreakTime(b.durationSeconds)}</strong></div>`).join(''):'<div class="empty">Перерывов пока нет.</div>';
+ if(breakTicker){clearInterval(breakTicker);breakTicker=null;}
+ if(running)breakTicker=setInterval(()=>{
+  const remain=currentBreakSeconds();
+  const clock=document.getElementById('breakClock');if(clock)clock.textContent=fmtBreakTime(remain);
+  if(remain<=0)completeBreak(false);
+ },250);
 }
 function addSet(holder,name,n){const isPlank=name==='Планка';const row=document.createElement('div');row.className='setrow';row.innerHTML=`<input type="number" min="0" step="0.5" placeholder="${isPlank?'Вес (необязательно)':'Вес, кг'}" aria-label="Вес"><input type="number" min="1" step="1" placeholder="${isPlank?'Секунды':'Повторы'}" aria-label="${isPlank?'Секунды':'Повторы'}"><button class="smallbtn" aria-label="Удалить подход">×</button>`;row.dataset.exercise=name;row.querySelector('button').onclick=()=>row.remove();holder.appendChild(row)}
 function saveWorkout(){
@@ -242,19 +418,25 @@ function renderHome(){
  document.getElementById('nextPlan').textContent='Нет предстоящих тренировок в периоде';
 }
 
+
 function renderProgress(){
  const sel=document.getElementById('chartExercise'),old=sel.value;
  sel.innerHTML='';
  allExercises().forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o)});
  if(allExercises().includes(old))sel.value=old;
- const ex=sel.value,raw=data.logs.filter(x=>x.exercise===ex);
+ document.querySelectorAll('.period-picker button').forEach(b=>b.classList.toggle('active',Number(b.dataset.range)===progressRange));
+ const cutoff=new Date();cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-(progressRange-1));
+ const cutoffKey=`${cutoff.getFullYear()}-${pad2(cutoff.getMonth()+1)}-${pad2(cutoff.getDate())}`;
+ const keyOf=l=>l.dateKey||(l.date!==undefined?`2026-12-${pad2(l.date)}`:'2026-12-01');
+ const inRange=l=>keyOf(l)>=cutoffKey;
+ const ex=sel.value,raw=data.logs.filter(x=>x.exercise===ex&&inRange(x));
  const wrap=document.getElementById('chartWrap');
  if(!raw.length){
-  wrap.innerHTML='<div class="empty">Добавь результаты, чтобы увидеть графики.</div>';
+  wrap.innerHTML=`<div class="empty">За выбранный период (${progressRange===7?'неделя':progressRange===30?'месяц':'3 месяца'}) записей пока нет.</div>`;
  }else{
   const byDate={};
   raw.forEach(l=>{
-   const key=l.dateKey||(l.date!==undefined?`2026-12-${pad2(l.date)}`:'2026-12-01');
+   const key=keyOf(l);
    if(!byDate[key])byDate[key]={key,logs:[],maxWeight:0,totalReps:0,sets:0,kind:getPlan(key).kind};
    const g=byDate[key];g.logs.push(l);
    g.maxWeight=Math.max(g.maxWeight,Number(l.weight)||0);
@@ -265,8 +447,7 @@ function renderProgress(){
   const isPlank=ex==='Планка';
   sessions.forEach(g=>{
    g.maxMetric=isPlank?Math.max(...g.logs.map(l=>Number(l.reps)||0)):g.maxWeight;
-   g.repsMetric=g.totalReps;
-   g.setsMetric=g.sets;
+   g.repsMetric=g.totalReps;g.setsMetric=g.sets;
    g.color=g.kind==='support'?'#ffffff':'#e60012';
   });
   const fmtDate=k=>{const [y,m,d]=k.split('-');return `${d}.${m}`};
@@ -282,15 +463,50 @@ function renderProgress(){
    ${metricCard(isPlank?'Максимальное время удержания':'Максимальный рабочий вес',isPlank?'сек.':'кг','maxMetric')}
    ${metricCard(isPlank?'Суммарное время планки':'Всего повторений',isPlank?'сек.':'повт.','repsMetric')}
    ${metricCard('Рабочие подходы','подх.','setsMetric')}
-   <p class="tiny muted">Один столбец — одна тренировка. Цвет показывает её тип.</p>`;
+   <p class="tiny muted">Период: ${progressRange===7?'последние 7 дней':progressRange===30?'последние 30 дней':'последние 90 дней'}. Один столбец — одна тренировка. Красный — силовая, белый — поддерживающая.</p>`;
  }
- const groups={};data.logs.forEach(l=>{const group=programs.A.concat(programs.B).find(e=>e[0]===l.exercise)?.[1]||'Другое';groups[group]=(groups[group]||0)+1});
- const chest=groups['Грудь']||0,back=groups['Спина']||0;
- document.getElementById('priorityVolume').innerHTML=`<div class="two"><div class="stat"><b>${chest}</b><span>подходов на грудь</span></div><div class="stat"><b>${back}</b><span>подходов на спину</span></div></div><p class="tiny muted">Считаются только внесённые подходы.</p>`;
- document.getElementById('volume').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([g,n])=>`<div class="log"><div class="row"><span>${g}</span><b>${n} подходов</b></div><div class="progressbar"><i style="width:${Math.min(100,n*5)}%"></i></div></div>`).join(''):'<div class="empty">Пока нет записей.</div>';
+ // Count each logged set by muscle group for the selected period.
+ const groupFor=exercise=>{
+  const item=programs.A.concat(programs.B).find(e=>e[0]===exercise);
+  const g=item?item[1]:'Другое';
+  if(g==='Бицепс'||g==='Трицепс')return 'Руки';
+  if(g==='Икры')return 'Ноги';
+  return g;
+ };
+ const counts={'Грудь':0,'Спина':0,'Ноги':0,'Руки':0,'Плечи':0,'Кор':0};
+ data.logs.filter(inRange).forEach(l=>{const g=groupFor(l.exercise);if(counts[g]!==undefined)counts[g]++;});
+ const cards=[['Грудь',counts['Грудь']],['Спина',counts['Спина']],['Ноги',counts['Ноги']],['Руки',counts['Руки']],['Кор (пресс)',counts['Кор']],['Плечи',counts['Плечи']]];
+ document.getElementById('priorityVolume').innerHTML=`<div class="volume-grid">${cards.map(([name,n])=>`<div class="volume-stat"><b>${n}</b><span>подходов · ${name}</span></div>`).join('')}</div><p class="tiny muted">За ${progressRange===7?'неделю':progressRange===30?'месяц':'3 месяца'}. Один сохранённый рабочий подход считается за один подход.</p>`;
+ document.getElementById('volume').innerHTML='';
+
+ // Completed workout duration and accumulated rest time, using the same selected date range.
+ const sessionList=(data.workoutSessions||[]).filter(w=>(w.dateKey||'')>=cutoffKey).sort((a,b)=>(a.dateKey||'').localeCompare(b.dateKey||''));
+ const sessionHost=document.getElementById('sessionProgress');
+ if(!sessionList.length){
+  sessionHost.innerHTML='<div class="empty">За выбранный период завершённых тренировок пока нет. Длительность и перерывы появятся после завершения тренировки.</div>';
+ }else{
+  const fmtShortDate=k=>{const parts=(k||'').split('-');return parts.length===3?`${parts[2]}.${parts[1]}`:'—'};
+  const timeLabel=sec=>{const v=Math.max(0,Number(sec)||0),h=Math.floor(v/3600),m=Math.floor((v%3600)/60);return h?`${h}ч ${m}м`:`${m}м`};
+  const makeSessionChart=(title,field)=>{
+   const vals=sessionList.map(w=>Math.max(0,Number(w[field])||0));
+   const max=Math.max(1,...vals),width=Math.max(310,sessionList.length*62+24),height=174,top=25,bottom=34,plotH=height-top-bottom,slot=(width-24)/sessionList.length,barW=Math.min(34,slot*.62);
+   const bars=sessionList.map((w,i)=>{
+    const val=vals[i],h=Math.max(val>0?3:0,val/max*plotH),x=12+i*slot+(slot-barW)/2,y=top+plotH-h;
+    const color=w.type==='A'?'#e60012':'#ffffff';
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${color}"><title>${fmtShortDate(w.dateKey)} · ${w.type==='A'?'Силовая':'Поддерживающая'}: ${timeLabel(val)}</title></rect><text x="${x+barW/2}" y="${Math.max(14,y-5)}" text-anchor="middle" fill="#fff" font-size="9">${timeLabel(val)}</text><text x="${x+barW/2}" y="${height-12}" text-anchor="middle" fill="#aaa" font-size="9">${fmtShortDate(w.dateKey)}</text>`;
+   }).join('');
+   return `<div class="metric-card"><div class="metric-head"><b>${title}</b><span>время</span></div><div class="metric-scroll"><svg class="metric-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title} по тренировкам"><line x1="8" y1="${top+plotH}" x2="${width-8}" y2="${top+plotH}" stroke="#444"/>${bars}</svg></div></div>`;
+  };
+  sessionHost.innerHTML=`<div class="metric-legend"><span><i class="legend-red"></i>Силовая</span><span><i class="legend-white"></i>Поддерживающая</span></div>
+   ${makeSessionChart('Длительность тренировки','durationSeconds')}
+   ${makeSessionChart('Общее время перерывов','totalBreakSeconds')}
+   <p class="tiny muted">Показаны завершённые тренировки за выбранный период. Красный — силовая, белый — поддерживающая.</p>`;
+ }
+
+ // Personal records and history remain all-time, independent of the selected chart period.
  let best={};data.logs.forEach(l=>{if(!best[l.exercise]||(l.exercise==='Планка'?l.reps>best[l.exercise].reps:l.weight>best[l.exercise].weight))best[l.exercise]=l});
  document.getElementById('records').innerHTML=Object.keys(best).length?Object.values(best).map(l=>`<div class="log row"><span>${l.exercise}</span><b>${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</b></div>`).join(''):'<div class="empty">Рекорды появятся после первых тренировок.</div>';
- document.getElementById('history').innerHTML=data.logs.length?[...data.logs].reverse().map(l=>{const key=l.dateKey||(l.date!==undefined?`2026-12-${pad2(l.date)}`:'');return `<div class="log"><div class="row"><b>${l.exercise}</b><span><button class="smallbtn" onclick="editLog('${l.id}')">Изменить</button> <button class="smallbtn" onclick="deleteLog('${l.id}')">Удалить</button></span></div><span class="muted tiny">${key?formatDate(key):'Дата не указана'} · ${l.type} · ${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</span></div>`}).join(''):'<div class="empty">История пока пустая.</div>';
+ document.getElementById('history').innerHTML=data.logs.length?[...data.logs].reverse().map(l=>{const key=keyOf(l);return `<div class="log"><div class="row"><b>${l.exercise}</b><span><button class="smallbtn" onclick="editLog('${l.id}')">Изменить</button> <button class="smallbtn" onclick="deleteLog('${l.id}')">Удалить</button></span></div><span class="muted tiny">${key?formatDate(key):'Дата не указана'} · ${l.type} · ${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</span></div>`}).join(''):'<div class="empty">История пока пустая.</div>';
 }
 
 function editLog(id){const item=data.logs.find(x=>x.id===id);if(!item)return;const w=prompt('Вес, кг:',item.weight);if(w===null)return;const r=prompt('Повторения:',item.reps);if(r===null)return;const nw=Number(w),nr=Number(r);if(!(nw>0&&nr>0)){alert('Введи положительные значения.');return}item.weight=nw;item.reps=nr;persist();renderProgress()}
