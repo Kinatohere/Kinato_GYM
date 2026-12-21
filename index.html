@@ -80,6 +80,28 @@ nav button{color:#aaa}nav button.active{color:#e60012}
 .status-missed{color:#e60012;font-weight:800}
 .status-complete{color:#fff;font-weight:800}
 .missed-legend{border-color:#e60012;color:#fff}
+
+/* FINAL APPROVED CALENDAR PALETTE */
+.day.strength{background:#e60012!important;border-color:#e60012!important;color:#fff!important}
+.day.strength .mark{color:#fff!important}
+.day.support{background:#fff!important;border-color:#fff!important;color:#080808!important}
+.day.support .mark{color:#333!important}
+.day.shift{background:#555!important;border-color:#777!important;color:#fff!important}
+.day.shift .mark{color:#fff!important}
+.day.rest{background:#111!important;border-color:#383838!important;color:#fff!important}
+.day.selected{outline:2px solid #fff!important;outline-offset:1px}
+.day.missed{background:#26090c!important;border:2px dashed #e60012!important;color:#fff!important}
+.day.completed{box-shadow:inset 0 0 0 2px #fff}
+.strength .dot{background:#e60012!important}.support .dot{background:#fff!important}.shift .dot{background:#777!important}
+.metric-legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 12px;color:#ddd;font-size:12px}
+.metric-legend span{display:flex;align-items:center;gap:6px}
+.legend-red,.legend-white{display:inline-block;width:9px;height:9px;border-radius:50%}
+.legend-red{background:#e60012}.legend-white{background:#fff}
+.metric-card{background:#111;border:1px solid #383838;border-radius:12px;padding:12px;margin:10px 0}
+.metric-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.metric-head span{font-size:11px;color:#aaa}
+.metric-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.metric-chart{display:block;width:100%;min-width:310px;height:auto;max-height:180px}
 </style>
 </head>
 <body>
@@ -219,25 +241,58 @@ function renderHome(){
  let next=new Date(selectedDate+'T00:00:00');for(let i=0;i<500;i++){const k=dateKey(next.getFullYear(),next.getMonth(),next.getDate()),p=getPlan(k);if(['strength','support'].includes(p.kind)&&!isCompleted(k)&&!isMissed(k)){document.getElementById('nextPlan').textContent=`${formatDate(k)} — ${p.label}`;return}next.setDate(next.getDate()+1)}
  document.getElementById('nextPlan').textContent='Нет предстоящих тренировок в периоде';
 }
+
 function renderProgress(){
- const sel=document.getElementById('chartExercise'),old=sel.value;sel.innerHTML='';allExercises().forEach(x=>{let o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o)});if(allExercises().includes(old))sel.value=old;
- let ex=sel.value,arr=data.logs.filter(x=>x.exercise===ex);
+ const sel=document.getElementById('chartExercise'),old=sel.value;
+ sel.innerHTML='';
+ allExercises().forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o)});
+ if(allExercises().includes(old))sel.value=old;
+ const ex=sel.value,raw=data.logs.filter(x=>x.exercise===ex);
  const wrap=document.getElementById('chartWrap');
- if(arr.length<1)wrap.innerHTML='<div class="empty">Добавь результаты, чтобы увидеть график.</div>';
- else{
-  let metric=x=>ex==='Планка'?x.reps:x.weight;let unit=ex==='Планка'?'сек.':'кг';let max=Math.max(...arr.map(metric)),min=Math.min(...arr.map(metric)),range=Math.max(1,max-min),W=320,H=160,pad=25;
-  let pts=arr.map((x,i)=>[pad+(arr.length===1?0:i*(W-2*pad)/(arr.length-1)),H-pad-(metric(x)-min)/range*(H-2*pad)]);
-  let poly=pts.map(p=>p.join(',')).join(' ');
-  wrap.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#383838"/><polyline points="${poly}" fill="none" stroke="#e60012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e60012"><title>${metric(arr[i])} ${unit}</title></circle>`).join('')}<text x="${pad}" y="14">${max} ${unit}</text><text x="${pad}" y="${H-5}">${arr[0].date}.12</text><text x="${W-pad-25}" y="${H-5}">${arr[arr.length-1].date}.12</text></svg><p class="tiny muted">Точки — записанные рабочие подходы.</p>`;
+ if(!raw.length){
+  wrap.innerHTML='<div class="empty">Добавь результаты, чтобы увидеть графики.</div>';
+ }else{
+  const byDate={};
+  raw.forEach(l=>{
+   const key=l.dateKey||(l.date!==undefined?`2026-12-${pad2(l.date)}`:'2026-12-01');
+   if(!byDate[key])byDate[key]={key,logs:[],maxWeight:0,totalReps:0,sets:0,kind:getPlan(key).kind};
+   const g=byDate[key];g.logs.push(l);
+   g.maxWeight=Math.max(g.maxWeight,Number(l.weight)||0);
+   g.totalReps+=Number(l.reps)||0;
+   g.sets++;
+  });
+  const sessions=Object.values(byDate).sort((a,b)=>a.key.localeCompare(b.key));
+  const isPlank=ex==='Планка';
+  sessions.forEach(g=>{
+   g.maxMetric=isPlank?Math.max(...g.logs.map(l=>Number(l.reps)||0)):g.maxWeight;
+   g.repsMetric=g.totalReps;
+   g.setsMetric=g.sets;
+   g.color=g.kind==='support'?'#ffffff':'#e60012';
+  });
+  const fmtDate=k=>{const [y,m,d]=k.split('-');return `${d}.${m}`};
+  function metricCard(title,unit,key){
+   const values=sessions.map(g=>g[key]),max=Math.max(1,...values),width=Math.max(310,sessions.length*54+24),height=164,top=24,bottom=34,plotH=height-top-bottom,slot=(width-24)/sessions.length,barW=Math.min(30,slot*.62);
+   const bars=sessions.map((g,i)=>{
+    const value=g[key],h=Math.max(3,value/max*plotH),x=12+i*slot+(slot-barW)/2,y=top+plotH-h;
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${g.color}"><title>${fmtDate(g.key)}: ${value} ${unit}</title></rect><text x="${x+barW/2}" y="${Math.max(14,y-5)}" text-anchor="middle" fill="#fff" font-size="10">${value}</text><text x="${x+barW/2}" y="${height-12}" text-anchor="middle" fill="#aaa" font-size="9">${fmtDate(g.key)}</text>`;
+   }).join('');
+   return `<div class="metric-card"><div class="metric-head"><b>${title}</b><span>${unit}</span></div><div class="metric-scroll"><svg class="metric-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title} по датам"><line x1="8" y1="${top+plotH}" x2="${width-8}" y2="${top+plotH}" stroke="#444"/>${bars}</svg></div></div>`;
+  }
+  wrap.innerHTML=`<div class="metric-legend"><span><i class="legend-red"></i>Силовая</span><span><i class="legend-white"></i>Поддерживающая</span></div>
+   ${metricCard(isPlank?'Максимальное время удержания':'Максимальный рабочий вес',isPlank?'сек.':'кг','maxMetric')}
+   ${metricCard(isPlank?'Суммарное время планки':'Всего повторений',isPlank?'сек.':'повт.','repsMetric')}
+   ${metricCard('Рабочие подходы','подх.','setsMetric')}
+   <p class="tiny muted">Один столбец — одна тренировка. Цвет показывает её тип.</p>`;
  }
- const groups={};data.logs.forEach(l=>{let group=programs.A.concat(programs.B).find(e=>e[0]===l.exercise)?.[1]||'Другое';groups[group]=(groups[group]||0)+1});
- const chest=groups['Грудь']||0, back=groups['Спина']||0;
- document.getElementById('priorityVolume').innerHTML=`<div class="two"><div class="stat"><b>${chest}</b><span>подходов на грудь за месяц</span></div><div class="stat"><b>${back}</b><span>подходов на спину за месяц</span></div></div><p class="tiny muted">Считаются только внесённые подходы.</p>`;
+ const groups={};data.logs.forEach(l=>{const group=programs.A.concat(programs.B).find(e=>e[0]===l.exercise)?.[1]||'Другое';groups[group]=(groups[group]||0)+1});
+ const chest=groups['Грудь']||0,back=groups['Спина']||0;
+ document.getElementById('priorityVolume').innerHTML=`<div class="two"><div class="stat"><b>${chest}</b><span>подходов на грудь</span></div><div class="stat"><b>${back}</b><span>подходов на спину</span></div></div><p class="tiny muted">Считаются только внесённые подходы.</p>`;
  document.getElementById('volume').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([g,n])=>`<div class="log"><div class="row"><span>${g}</span><b>${n} подходов</b></div><div class="progressbar"><i style="width:${Math.min(100,n*5)}%"></i></div></div>`).join(''):'<div class="empty">Пока нет записей.</div>';
  let best={};data.logs.forEach(l=>{if(!best[l.exercise]||(l.exercise==='Планка'?l.reps>best[l.exercise].reps:l.weight>best[l.exercise].weight))best[l.exercise]=l});
- document.getElementById('records').innerHTML=Object.keys(best).length?Object.values(best).map(l=>`<div class="log row"><span>${l.exercise}</span><b>${l.weight} кг × ${l.reps}</b></div>`).join(''):'<div class="empty">Рекорды появятся после первых тренировок.</div>';
- document.getElementById('history').innerHTML=data.logs.length?[...data.logs].reverse().map(l=>`<div class="log"><div class="row"><b>${l.exercise}</b><span><button class="smallbtn" onclick="editLog('${l.id}')">Изменить</button> <button class="smallbtn" onclick="deleteLog('${l.id}')">Удалить</button></span></div><span class="muted tiny">${l.date} декабря · ${l.type} · ${l.weight} кг × ${l.reps}</span></div>`).join(''):'<div class="empty">История пока пустая.</div>';
+ document.getElementById('records').innerHTML=Object.keys(best).length?Object.values(best).map(l=>`<div class="log row"><span>${l.exercise}</span><b>${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</b></div>`).join(''):'<div class="empty">Рекорды появятся после первых тренировок.</div>';
+ document.getElementById('history').innerHTML=data.logs.length?[...data.logs].reverse().map(l=>{const key=l.dateKey||(l.date!==undefined?`2026-12-${pad2(l.date)}`:'');return `<div class="log"><div class="row"><b>${l.exercise}</b><span><button class="smallbtn" onclick="editLog('${l.id}')">Изменить</button> <button class="smallbtn" onclick="deleteLog('${l.id}')">Удалить</button></span></div><span class="muted tiny">${key?formatDate(key):'Дата не указана'} · ${l.type} · ${l.exercise==='Планка'?l.reps+' сек.':l.weight+' кг × '+l.reps}</span></div>`}).join(''):'<div class="empty">История пока пустая.</div>';
 }
+
 function editLog(id){const item=data.logs.find(x=>x.id===id);if(!item)return;const w=prompt('Вес, кг:',item.weight);if(w===null)return;const r=prompt('Повторения:',item.reps);if(r===null)return;const nw=Number(w),nr=Number(r);if(!(nw>0&&nr>0)){alert('Введи положительные значения.');return}item.weight=nw;item.reps=nr;persist();renderProgress()}
 function deleteLog(id){if(confirm('Удалить эту запись?')){data.logs=data.logs.filter(x=>x.id!==id);persist();renderProgress()}}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kinato-gym-backup.json';a.click();URL.revokeObjectURL(url)}
